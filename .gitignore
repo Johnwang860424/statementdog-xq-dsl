@@ -1,0 +1,8 @@
+# 財報狗抓下來的資料與產出檔：屬於付費服務內容，不上傳；可用 json2dsl.js 在本機重建
+財報狗/*.json
+題材/
+*.dsl
+
+# 系統檔
+Thumbs.db
+desktop.ini
