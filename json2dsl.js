@@ -1,6 +1,6 @@
 // 財報狗抓取結果 JSON → 每個題材一個 Big5 CSV → XQ 自選股 .dsl
 // usage: node json2dsl.js [JSON] [CSV資料夾] [輸出.dsl]
-//   所有檔案都在本資料夾（XQ_dsl工具）內：
+//   所有檔案都在本資料夾（statementdog-xq-dsl）內：
 //   預設：JSON  = 財報狗\ 裡日期最新的 statementdog_tags_YYYYMMDD.json
 //         CSV   = 題材\      （會先清掉裡面舊的 .csv）
 //         .dsl  = 題材.dsl

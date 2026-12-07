@@ -3,12 +3,12 @@
 //
 // - 會從 sitemap 找出所有題材，逐頁慢速抓取（約 0.7 秒一頁，全部約 80 分鐘），
 //   遇到限流（HTTP 429）會自動等待重試。
-// - 抓完頁面上方會出現橘色按鈕，按下後選 XQ_dsl工具\財報狗 資料夾，存成 statementdog_tags_YYYYMMDD.json。
+// - 抓完頁面上方會出現橘色按鈕，按下後選 statementdog-xq-dsl\財報狗 資料夾，存成 statementdog_tags_YYYYMMDD.json。
 //   （Chrome 會記住這個資料夾，下次對話框直接開在這裡。）
 // - 抓取期間不要關閉或重新整理分頁。中途停掉（輸入 __sd.stop = true）後再貼一次，會從斷點繼續。
 // - 只想測試幾頁：先執行 window.__SD_LIMIT = 5 再貼上。測試模式只顯示結果，不會存檔。
 // - 由 Claude 透過瀏覽器擴充功能執行時（無法操作存檔對話框）：抓完執行 __sd.download()，
-//   再把「下載」裡的檔案搬到 XQ_dsl工具\財報狗\。
+//   再把「下載」裡的檔案搬到 statementdog-xq-dsl\財報狗\。
 (async () => {
   const sd = (window.__sd = window.__sd || { res: {}, err: {} });
   sd.stop = false;
@@ -90,7 +90,7 @@
   if (limit) { log('測試模式，不存檔。樣本：', all.slice(-limit)); return; }
   if (Object.keys(sd.err).length) log('⚠ 有頁面失敗，仍可先存已抓到的部分；之後再貼一次可重試失敗的頁面並重新存檔');
 
-  // 存檔：用「另存新檔」對話框存到 XQ_dsl工具\財報狗\（Chrome 會記住這個資料夾）
+  // 存檔：用「另存新檔」對話框存到 statementdog-xq-dsl\財報狗\（Chrome 會記住這個資料夾）
   const d = new Date();
   const fileName = `statementdog_tags_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
   const json = () => JSON.stringify(sd.res);
@@ -100,20 +100,20 @@
     a.download = fileName;
     document.body.appendChild(a); a.click(); a.remove();
   };
-  if (!window.showSaveFilePicker) { sd.download(); log(`瀏覽器不支援選擇存檔位置，已下載 ${fileName}，請把它搬到 XQ_dsl工具\\財報狗\\`); return; }
+  if (!window.showSaveFilePicker) { sd.download(); log(`瀏覽器不支援選擇存檔位置，已下載 ${fileName}，請把它搬到 statementdog-xq-dsl\\財報狗\\`); return; }
   document.getElementById('__sd_save')?.remove();
   const btn = document.createElement('button');
   btn.id = '__sd_save';
-  btn.textContent = `抓取完成：按這裡把 ${fileName} 存到 XQ_dsl工具\\財報狗\\`;
+  btn.textContent = `抓取完成：按這裡把 ${fileName} 存到 statementdog-xq-dsl\\財報狗\\`;
   btn.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:2147483647;padding:16px 28px;font-size:18px;font-weight:bold;background:#c60;color:#fff;border:0;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer';
   btn.onclick = async () => {
     try {
       const h = await showSaveFilePicker({ id: 'xq-dsl-statementdog', suggestedName: fileName, types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] });
       const w = await h.createWritable(); await w.write(json()); await w.close();
       btn.remove();
-      log(`已儲存 ${h.name}。接著在 XQ_dsl工具 資料夾執行：node json2dsl.js`);
+      log(`已儲存 ${h.name}。接著在 statementdog-xq-dsl 資料夾執行：node json2dsl.js`);
     } catch (e) { if (e.name !== 'AbortError') log('存檔失敗：', e); }
   };
   document.body.appendChild(btn);
-  log('抓取完成，請按頁面上方的橘色按鈕存檔（對話框請選 XQ_dsl工具\\財報狗 資料夾）');
+  log('抓取完成，請按頁面上方的橘色按鈕存檔（對話框請選 statementdog-xq-dsl\\財報狗 資料夾）');
 })();

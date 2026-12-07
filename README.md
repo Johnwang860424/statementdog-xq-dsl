@@ -8,7 +8,7 @@
 
 用 Chrome 打開 https://statementdog.com/tags ，按 F12 開 Console，貼上 `財報狗\browser_scrape.js` 的全部內容後按 Enter。第一次貼上時，Chrome 會要求先輸入 `allow pasting`。
 
-- 抓完頁面上方會出現**橘色按鈕**。按下後在存檔對話框選 `XQ_dsl工具\財報狗` 資料夾，檔名用預設的 `statementdog_tags_YYYYMMDD.json`。第一次要自己找到這個資料夾，之後 Chrome 會記住。
+- 抓完頁面上方會出現**橘色按鈕**。按下後在存檔對話框選 `statementdog-xq-dsl\財報狗` 資料夾，檔名用預設的 `statementdog_tags_YYYYMMDD.json`。第一次要自己找到這個資料夾，之後 Chrome 會記住。
 - 抓取期間不要關閉或重新整理分頁。
 - 中途要停，輸入 `__sd.stop = true`。之後再貼一次，會從斷點繼續。
 - 只想測試幾頁，先執行 `window.__SD_LIMIT = 5` 再貼上，結果會顯示在 Console，不會存檔。
@@ -25,12 +25,12 @@ node json2dsl.js
 ```
 
 - 讀取 `財報狗\` 裡日期最新的 `statementdog_tags_YYYYMMDD.json`。
-- 產出 `XQ_dsl工具\題材\`（每個題材一個 CSV，會先清掉裡面舊的 CSV）和 `XQ_dsl工具\題材.dsl`。
+- 產出 `statementdog-xq-dsl\題材\`（每個題材一個 CSV，會先清掉裡面舊的 CSV）和 `statementdog-xq-dsl\題材.dsl`。
 - 也可以指定路徑：`node json2dsl.js <JSON> <CSV資料夾> <輸出.dsl>`
 
-**3. 在 XQ 匯入 `XQ_dsl工具\題材.dsl`**（已確認一次匯入 1747 組沒有問題）
+**3. 在 XQ 匯入 `statementdog-xq-dsl\題材.dsl`**（已確認一次匯入 1747 組沒有問題）
 
-所有檔案都在 `XQ_dsl工具` 資料夾內，不會用到「下載」或桌面。
+所有檔案都在 `statementdog-xq-dsl` 資料夾內，不會用到「下載」或桌面。
 
 ## 檔案
 
